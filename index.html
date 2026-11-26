@@ -4,6 +4,8 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>SafeHer — Women Safety</title>
+<link rel="manifest" href="manifest.json"/>
+<meta name="theme-color" content="#C1344A"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
@@ -71,10 +73,10 @@
   .helpline-inner{max-width:1200px;margin:0 auto}
   .helpline-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:2rem}
   .helpline-card{background:#fff;border-radius:16px;padding:1.25rem 1.5rem;border:1px solid rgba(193,52,74,0.1);display:flex;align-items:center;gap:14px}
-  .helpline-num{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--rose)}
+  .helpline-num{font-family:'DM Serif Display',serif;font-size:clamp(1.1rem,3vw,1.5rem);color:var(--rose)}
   .helpline-info h5{font-size:0.875rem;font-weight:500;color:var(--ink)}
   .helpline-info p{font-size:0.75rem;color:var(--muted);margin-top:2px}
-  .call-btn{margin-left:auto;background:var(--rose);color:#fff;border:none;padding:0.4rem 1rem;border-radius:100px;font-size:0.8rem;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;white-space:nowrap}
+  .call-btn{margin-left:auto;background:var(--rose);color:#fff;padding:0.4rem 1rem;border-radius:100px;font-size:0.8rem;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
   .call-btn:hover{background:var(--rose-dark)}
 
   /* TIPS */
@@ -163,13 +165,50 @@
     .chat-window{width:calc(100vw - 2rem);right:1rem}
     .journey-inner{grid-template-columns:1fr}
   }
+
+  /* ── REAL-FEATURE ADDITIONS ── */
+  a.contact-call{text-decoration:none;display:inline-block}
+  .contact-meta{flex:1;min-width:0}
+  .contact-meta .contact-name{display:block}
+  .contact-num{font-size:0.75rem;color:var(--muted)}
+  .contact-del{background:none;border:none;color:var(--muted);font-size:1rem;cursor:pointer;padding:0 4px}
+  .contact-del:hover{color:var(--rose)}
+  .add-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:0.9rem}
+  .chip{background:#fff;border:1px dashed rgba(193,52,74,0.4);color:var(--rose);padding:0.3rem 0.8rem;border-radius:100px;font-size:0.78rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif}
+  .chip:hover{background:var(--rose-light)}
+  .empty-note{font-size:0.8rem;color:var(--muted);padding:0.4rem 0}
+  .field{display:flex;flex-direction:column;gap:6px;text-align:left;margin-bottom:0.9rem}
+  .field label{font-size:0.78rem;font-weight:500;color:var(--muted)}
+  .field input,.field select,.field textarea{border:1px solid rgba(193,52,74,0.25);border-radius:10px;padding:0.65rem 0.9rem;font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none;background:#fff;width:100%}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--rose)}
+  .field textarea{min-height:90px;resize:vertical}
+  .modal.wide{max-width:460px;max-height:90vh;overflow-y:auto}
+  .stack{display:flex;flex-direction:column;gap:10px;margin-top:0.5rem}
+  .stack .btn-primary,.stack .btn-ghost,.stack .modal-close{width:100%;text-align:center}
+  .btn-danger{background:#b3001b}
+  .sos-status{font-size:0.82rem;color:var(--muted);margin:-0.5rem 0 1rem}
+  .sos-contact{display:flex;align-items:center;gap:8px;padding:0.5rem 0;border-bottom:1px solid var(--pale);text-align:left;font-size:0.85rem}
+  .sos-contact:last-child{border-bottom:none}
+  .sos-contact .nm{flex:1;font-weight:500}
+  .mini{background:var(--rose-light);color:var(--rose);border:none;padding:0.3rem 0.65rem;border-radius:100px;font-size:0.72rem;font-weight:500;text-decoration:none;cursor:pointer;font-family:'DM Sans',sans-serif}
+  .feat-btn{margin-top:1rem;background:var(--rose-light);color:var(--rose);border:none;padding:0.45rem 1rem;border-radius:100px;font-size:0.8rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif}
+  .feat-btn:hover{background:var(--rose);color:#fff}
+  .feat-btn.on{background:var(--rose);color:#fff}
+  .feat-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:1rem}
+  .feat-links a{background:var(--rose-light);color:var(--rose);padding:0.35rem 0.8rem;border-radius:100px;font-size:0.75rem;font-weight:500;text-decoration:none}
+  .feat-links a:hover{background:var(--rose);color:#fff}
+  .toast{position:fixed;left:50%;bottom:6rem;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:0.7rem 1.2rem;border-radius:100px;font-size:0.85rem;opacity:0;pointer-events:none;transition:all 0.3s;z-index:1200;max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .journey-status a.mini{display:inline-block;margin-top:8px}
+  .journey-input-group select{border:1px solid rgba(193,52,74,0.2);border-radius:10px;padding:0.6rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.875rem;background:#fff;outline:none}
+  .journey-status.late{background:#ffd9de;border:1px solid var(--rose)}
 </style>
 </head>
 <body>
 
 <!-- OFFLINE BAR -->
 <div class="offline-bar" id="offline-bar">
-  <span>⚡</span> You're offline — SOS, contacts, and shake detection still work.
+  <span>⚡</span> You're offline — calling, saved contacts and shake detection still work.
 </div>
 
 <!-- SHAKE BANNER -->
@@ -180,18 +219,67 @@
   <button class="shake-toggle" id="shake-btn" onclick="toggleShake()">Enable</button>
 </div>
 
-<!-- MODAL -->
+<!-- SOS MODAL -->
 <div class="modal-overlay" id="sos-modal">
-  <div class="modal">
+  <div class="modal wide">
     <div style="font-size:3rem;margin-bottom:0.5rem">🚨</div>
-    <h2>SOS Alert Sent</h2>
-    <p>Your location has been shared with your emergency contacts. Help is on the way. Stay calm and stay safe.</p>
-    <div class="modal-actions">
-      <button class="btn-primary" onclick="callPolice()">Call 112 Now</button>
-      <button class="modal-close" onclick="closeModal()">Close</button>
+    <h2>Emergency SOS</h2>
+    <p class="sos-status" id="sos-status">Getting your location…</p>
+    <div class="stack" id="sos-actions"></div>
+    <div id="sos-contacts" style="margin-top:1rem"></div>
+    <button class="modal-close" style="margin-top:1rem" onclick="closeModal()">I'm safe — stop alarm</button>
+  </div>
+</div>
+
+<!-- ADD CONTACT MODAL -->
+<div class="modal-overlay" id="contact-modal">
+  <div class="modal wide">
+    <h2>Add trusted contact</h2>
+    <p>This number is saved only on this phone. Your Call button will open the dialer with it.</p>
+    <div class="field"><label for="c-name">Name</label><input id="c-name" type="text" placeholder="e.g. Mom" maxlength="40" autocomplete="off"/></div>
+    <div class="field"><label for="c-num">Phone number</label><input id="c-num" type="tel" inputmode="tel" placeholder="e.g. 9876543210 or +919876543210" autocomplete="off"/></div>
+    <div class="stack">
+      <button class="btn-ghost" id="pick-btn" style="display:none" onclick="pickFromPhone()">📇 Pick from phone contacts</button>
+      <button class="btn-primary" onclick="saveContact()">Save contact</button>
+      <button class="modal-close" onclick="closeOverlay('contact-modal')">Cancel</button>
     </div>
   </div>
 </div>
+
+<!-- ROUTE MODAL -->
+<div class="modal-overlay" id="route-modal">
+  <div class="modal wide">
+    <h2>Safe route</h2>
+    <p>Opens Google Maps with walking directions. Prefer well-lit main roads and crowded areas, especially at night.</p>
+    <div class="field"><label for="r-from">From (leave empty = my current location)</label><input id="r-from" type="text" placeholder="Current location"/></div>
+    <div class="field"><label for="r-to">Destination</label><input id="r-to" type="text" placeholder="e.g. Kolkata Station"/></div>
+    <div class="field"><label for="r-mode">Travel mode</label>
+      <select id="r-mode"><option value="walking">Walking</option><option value="driving">Car / cab</option><option value="transit">Public transport</option><option value="two-wheeler">Two-wheeler</option></select></div>
+    <div class="stack">
+      <button class="btn-primary" onclick="openRoute()">Open directions</button>
+      <button class="modal-close" onclick="closeOverlay('route-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- REPORT MODAL -->
+<div class="modal-overlay" id="report-modal">
+  <div class="modal wide">
+    <h2>Report an incident</h2>
+    <p>No name is attached. The report is saved on your device and you choose where to send it.</p>
+    <div class="field"><label for="rep-type">Type</label>
+      <select id="rep-type"><option>Harassment</option><option>Stalking / being followed</option><option>Unsafe area (poor lighting, etc.)</option><option>Theft / assault</option><option>Other</option></select></div>
+    <div class="field"><label for="rep-text">What happened?</label><textarea id="rep-text" placeholder="Describe the incident, place and time…"></textarea></div>
+    <div class="field" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="rep-loc" style="width:auto" checked/><label for="rep-loc" style="margin:0">Attach my current location</label></div>
+    <div class="stack">
+      <button class="btn-primary" onclick="submitReport()">Save &amp; share / copy report</button>
+      <a class="btn-ghost" href="tel:112">Call 112 instead</a>
+      <button class="modal-close" onclick="closeOverlay('report-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
 
 <!-- NAV -->
 <nav>
@@ -217,24 +305,11 @@
   </div>
   <div class="hero-card">
     <button class="sos-big" onclick="triggerSOS()">SOS</button>
-    <p class="sos-label">Press to send emergency alert to contacts</p>
+    <p class="sos-label">Press for alarm + location alert to your contacts &amp; 112</p>
     <div class="quick-contacts">
       <h4>Trusted Contacts</h4>
-      <div class="contact-row">
-        <div class="contact-avatar">👩</div>
-        <span class="contact-name">Mom</span>
-        <button class="contact-call">Call</button>
-      </div>
-      <div class="contact-row">
-        <div class="contact-avatar">👫</div>
-        <span class="contact-name">Best Friend</span>
-        <button class="contact-call">Call</button>
-      </div>
-      <div class="contact-row">
-        <div class="contact-avatar">👮</div>
-        <span class="contact-name">Local Police</span>
-        <button class="contact-call">Call</button>
-      </div>
+      <div id="contact-list"></div>
+      <div class="add-chips" id="add-chips"></div>
     </div>
   </div>
 </div>
@@ -248,32 +323,38 @@
     <div class="feature-card">
       <div class="feat-icon">📍</div>
       <div class="feat-title">Live Location Sharing</div>
-      <p class="feat-desc">Share your real-time location with trusted contacts while traveling alone. Auto-expires when you're safe.</p>
+      <p class="feat-desc">Send your current GPS location link to trusted contacts in one tap, by SMS, WhatsApp or any app.</p>
+      <button class="feat-btn" onclick="shareLocation()">Share my location</button>
     </div>
     <div class="feature-card">
       <div class="feat-icon">🔔</div>
       <div class="feat-title">One-Tap SOS Alert</div>
-      <p class="feat-desc">Send instant SOS with location to up to 5 emergency contacts and nearby police stations.</p>
+      <p class="feat-desc">Sounds a loud alarm, gets your GPS location and prepares an SMS / WhatsApp alert to all your contacts plus a 112 call.</p>
+      <button class="feat-btn" onclick="triggerSOS()">Trigger SOS</button>
     </div>
     <div class="feature-card">
       <div class="feat-icon">🎙️</div>
       <div class="feat-title">Voice Activation</div>
-      <p class="feat-desc">Trigger an SOS by saying a secret keyword — no need to touch your phone in an emergency.</p>
+      <p class="feat-desc">Say your secret keyword and SOS starts hands-free. Works while this page is open in Chrome / Edge / Safari.</p>
+      <button class="feat-btn" id="voice-btn" onclick="toggleVoice()">Enable voice SOS</button> <button class="feat-btn" onclick="setKeyword()">Set keyword</button>
     </div>
     <div class="feature-card">
       <div class="feat-icon">🗺️</div>
       <div class="feat-title">Safe Route Planner</div>
-      <p class="feat-desc">Get routes that avoid known unsafe areas and late-night hotspots based on community reports.</p>
+      <p class="feat-desc">Get walking / transit directions from your location to your destination in Google Maps.</p>
+      <button class="feat-btn" onclick="openModal('route-modal')">Plan a route</button>
     </div>
     <div class="feature-card">
       <div class="feat-icon">📝</div>
       <div class="feat-title">Anonymous Reporting</div>
-      <p class="feat-desc">Report incidents anonymously to help build a safer map for other women in your area.</p>
+      <p class="feat-desc">Write an incident report with no name attached, then share, copy or take it to the police.</p>
+      <button class="feat-btn" onclick="openModal('report-modal')">Report incident</button>
     </div>
     <div class="feature-card">
       <div class="feat-icon">🤝</div>
       <div class="feat-title">Community Support</div>
-      <p class="feat-desc">Connect with a verified support network. Find shelters, counselors, and legal aid near you.</p>
+      <p class="feat-desc">Find the nearest police stations, hospitals and women's shelters on a live map.</p>
+      <div class="feat-links"><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=police+station+near+me">Police</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=hospital+near+me">Hospital</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=women+shelter+near+me">Shelter</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=women+police+station+near+me">Women PS</a></div>
     </div>
   </div>
 </div>
@@ -292,7 +373,7 @@
           <h5>Emergency Services</h5>
           <p>Police / Ambulance / Fire</p>
         </div>
-        <button class="call-btn" onclick="alert('Calling 112...')">Call</button>
+        <a class="call-btn" href="tel:112" aria-label="Call Emergency Services at 112">Call</a>
       </div>
       <div class="helpline-card">
         <div>
@@ -302,7 +383,7 @@
           <h5>Women Helpline</h5>
           <p>24/7 National Women Helpline</p>
         </div>
-        <button class="call-btn" onclick="alert('Calling 1091...')">Call</button>
+        <a class="call-btn" href="tel:1091" aria-label="Call Women Helpline at 1091">Call</a>
       </div>
       <div class="helpline-card">
         <div>
@@ -312,17 +393,17 @@
           <h5>Abhayam Helpline</h5>
           <p>Women in distress</p>
         </div>
-        <button class="call-btn" onclick="alert('Calling 181...')">Call</button>
+        <a class="call-btn" href="tel:181" aria-label="Call Abhayam Helpline at 181">Call</a>
       </div>
       <div class="helpline-card">
         <div>
-          <div class="helpline-num">7827</div>
+          <div class="helpline-num">9152987821</div>
         </div>
         <div class="helpline-info">
           <h5>iCall Helpline</h5>
           <p>Mental health support</p>
         </div>
-        <button class="call-btn" onclick="alert('Calling iCall...')">Call</button>
+        <a class="call-btn" href="tel:9152987821" aria-label="Call iCall at 9152987821">Call</a>
       </div>
     </div>
   </div>
@@ -373,11 +454,11 @@
     <div>
       <div class="section-label">Journey Tracker</div>
       <div class="section-title">Share your trip, <em style="font-family:'DM Serif Display',serif;color:var(--rose)">stay connected</em></div>
-      <p class="section-sub">Start a trip and your trusted contacts get notified. If you don't arrive in time, they get an automatic alert with your last location.</p>
+      <p class="section-sub">Start a trip, send your location to a trusted contact, and set an ETA. If you don't tap "arrived" in time, an alarm sounds and your alert is ready to send with your last location.</p>
       <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
-        <li style="display:flex;gap:10px;align-items:center;font-size:0.9rem;color:var(--muted)"><span style="color:var(--rose);font-size:1.2rem">✓</span> Real-time location link sent to contacts</li>
-        <li style="display:flex;gap:10px;align-items:center;font-size:0.9rem;color:var(--muted)"><span style="color:var(--rose);font-size:1.2rem">✓</span> Auto-alert if you don't arrive on time</li>
-        <li style="display:flex;gap:10px;align-items:center;font-size:0.9rem;color:var(--muted)"><span style="color:var(--rose);font-size:1.2rem">✓</span> Works offline with last known location</li>
+        <li style="display:flex;gap:10px;align-items:center;font-size:0.9rem;color:var(--muted)"><span style="color:var(--rose);font-size:1.2rem">✓</span> Location link sent to your chosen contact</li>
+        <li style="display:flex;gap:10px;align-items:center;font-size:0.9rem;color:var(--muted)"><span style="color:var(--rose);font-size:1.2rem">✓</span> Alarm + ready-to-send alert if ETA passes</li>
+        <li style="display:flex;gap:10px;align-items:center;font-size:0.9rem;color:var(--muted)"><span style="color:var(--rose);font-size:1.2rem">✓</span> Uses your last known GPS location</li>
       </ul>
     </div>
     <div class="journey-card">
@@ -386,7 +467,7 @@
         <input type="text" id="j-from" placeholder="Current location (e.g. Home)" />
         <input type="text" id="j-to" placeholder="Destination (e.g. Office)" />
         <input type="number" id="j-eta" placeholder="ETA in minutes (e.g. 30)" min="1" max="480" />
-        <input type="text" id="j-contact" placeholder="Notify contact (e.g. Mom)" />
+        <select id="j-contact"><option value="">Add a contact first</option></select>
       </div>
       <button class="btn-primary" style="width:100%;justify-content:center" onclick="startJourney()">Start Journey Tracking</button>
       <div class="journey-status" id="journey-status">
@@ -396,7 +477,7 @@
         <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:0.75rem;opacity:0.7">
           <span id="j-elapsed">0 min elapsed</span><span id="j-remaining"></span>
         </div>
-        <button onclick="endJourney()" style="margin-top:10px;background:var(--rose);color:#fff;border:none;padding:0.4rem 1rem;border-radius:100px;font-size:0.8rem;cursor:pointer;font-family:'DM Sans',sans-serif">I've arrived safely ✓</button>
+        <br/><a class="mini" id="j-notify" href="#" onclick="return true">📩 Notify contact</a><br/><button onclick="endJourney()" style="margin-top:10px;background:var(--rose);color:#fff;border:none;padding:0.4rem 1rem;border-radius:100px;font-size:0.8rem;cursor:pointer;font-family:'DM Sans',sans-serif">I've arrived safely ✓</button>
       </div>
     </div>
   </div>
@@ -429,56 +510,193 @@
 </footer>
 
 <script>
-  // ── SOS ──
-  function triggerSOS(){document.getElementById('sos-modal').classList.add('open');playAlarm();}
-  function closeModal(){document.getElementById('sos-modal').classList.remove('open');stopAlarm();}
-  function callPolice(){alert('Connecting to emergency services — 112');closeModal();}
-  document.getElementById('sos-modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+  // ───────── helpers ─────────
+  const $=id=>document.getElementById(id);
+  function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),3200);}
+  function openModal(id){$(id).classList.add('open');}
+  function closeOverlay(id){$(id).classList.remove('open');}
+  document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o){o.id==='sos-modal'?closeModal():o.classList.remove('open');}}));
+  const store={
+    get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+    set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  };
+  const isiOS=/iPad|iPhone|iPod/.test(navigator.userAgent);
 
-  // ── ALARM ──
+  // ───────── phone numbers ─────────
+  const cleanNum=n=>{n=(n||'').trim();return (n.startsWith('+')?'+':'')+n.replace(/\D/g,'');};
+  const validNum=n=>cleanNum(n).replace('+','').length>=7;
+  function waNum(n){let d=cleanNum(n).replace('+','');if(d.startsWith('0'))d=d.slice(1);if(d.length===10)d='91'+d;return d;}
+  const telHref=n=>'tel:'+cleanNum(n);
+  function smsHref(nums,body){
+    const list=nums.map(cleanNum).join(',');
+    return 'sms:'+list+(isiOS?'&':'?')+'body='+encodeURIComponent(body);
+  }
+
+  // ───────── trusted contacts (saved on this device) ─────────
+  let contacts=store.get('safeher_contacts',[]);
+  const ICONS={mom:'👩',mother:'👩',dad:'👨',father:'👨',sister:'👭',brother:'👦',friend:'👫',husband:'🧑',other:'📞'};
+  const iconFor=n=>{const k=(n||'').toLowerCase();for(const key in ICONS){if(k.includes(key))return ICONS[key];}return '📞';};
+
+  function renderContacts(){
+    const list=$('contact-list');list.innerHTML='';
+    if(!contacts.length){
+      const e=document.createElement('div');e.className='empty-note';
+      e.textContent='No contacts yet — add your mom or someone you trust below.';list.appendChild(e);
+    }
+    contacts.forEach(c=>{
+      const row=document.createElement('div');row.className='contact-row';
+      row.innerHTML='<div class="contact-avatar"></div><div class="contact-meta"><span class="contact-name"></span><span class="contact-num"></span></div><a class="contact-call">Call</a><button class="contact-del" title="Remove">✕</button>';
+      row.querySelector('.contact-avatar').textContent=iconFor(c.name);
+      row.querySelector('.contact-name').textContent=c.name;
+      row.querySelector('.contact-num').textContent=c.number;
+      row.querySelector('a').href=telHref(c.number);           // opens the phone dialer
+      row.querySelector('.contact-del').onclick=()=>removeContact(c.id);
+      list.appendChild(row);
+    });
+    // Police (fixed)
+    const pol=document.createElement('div');pol.className='contact-row';
+    pol.innerHTML='<div class="contact-avatar">👮</div><div class="contact-meta"><span class="contact-name">Police / Emergency</span><span class="contact-num">112</span></div><a class="contact-call" href="tel:112">Call</a>';
+    list.appendChild(pol);
+    // quick-add chips
+    const chips=$('add-chips');chips.innerHTML='';
+    ['Mom','Dad','Friend','Other'].forEach(n=>{
+      const b=document.createElement('button');b.className='chip';b.textContent='+ '+n;
+      b.onclick=()=>openContactModal(n==='Other'?'':n);chips.appendChild(b);
+    });
+    renderJourneySelect();
+  }
+  function openContactModal(name){
+    $('c-name').value=name||'';$('c-num').value='';
+    $('pick-btn').style.display=('contacts' in navigator&&'ContactsManager' in window)?'block':'none';
+    openModal('contact-modal');setTimeout(()=>(name?$('c-num'):$('c-name')).focus(),50);
+  }
+  async function pickFromPhone(){
+    try{
+      const r=await navigator.contacts.select(['name','tel'],{multiple:false});
+      if(r&&r[0]){$('c-name').value=(r[0].name&&r[0].name[0])||'';$('c-num').value=(r[0].tel&&r[0].tel[0])||'';}
+    }catch(e){toast('Could not open phone contacts');}
+  }
+  function saveContact(){
+    const name=$('c-name').value.trim(),num=$('c-num').value.trim();
+    if(!name){toast('Please enter a name');return;}
+    if(!validNum(num)){toast('Please enter a valid phone number');return;}
+    if(contacts.some(c=>cleanNum(c.number)===cleanNum(num))){toast('That number is already saved');return;}
+    contacts.push({id:Date.now().toString(36),name,number:cleanNum(num)});
+    store.set('safeher_contacts',contacts);renderContacts();closeOverlay('contact-modal');
+    toast(name+' added');
+  }
+  function removeContact(id){
+    const c=contacts.find(x=>x.id===id);
+    if(!c||!confirm('Remove '+c.name+'?'))return;
+    contacts=contacts.filter(x=>x.id!==id);store.set('safeher_contacts',contacts);renderContacts();
+  }
+
+  // ───────── location ─────────
+  let lastLoc=store.get('safeher_lastloc',null),watchId=null;
+  const mapsLink=l=>'https://maps.google.com/?q='+l.lat+','+l.lng;
+  function rememberLoc(p){lastLoc={lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy),t:Date.now()};store.set('safeher_lastloc',lastLoc);}
+  function getLocation(){
+    return new Promise(res=>{
+      if(!navigator.geolocation)return res(lastLoc);
+      navigator.geolocation.getCurrentPosition(p=>{rememberLoc(p);res(lastLoc);},()=>res(lastLoc),{enableHighAccuracy:true,timeout:10000,maximumAge:15000});
+    });
+  }
+  function startWatch(){
+    if(watchId!==null||!navigator.geolocation)return;
+    watchId=navigator.geolocation.watchPosition(rememberLoc,()=>{},{enableHighAccuracy:true,maximumAge:10000});
+  }
+  function stopWatch(){if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null;}}
+  function locText(l){return l?('My location: '+mapsLink(l)+(l.t?' (as of '+new Date(l.t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+')':'')):'(location unavailable)';}
+  async function shareText(text){
+    if(navigator.share){try{await navigator.share({text});return;}catch(e){if(e.name==='AbortError')return;}}
+    try{await navigator.clipboard.writeText(text);toast('Copied — paste it in any chat');}catch(e){prompt('Copy this message:',text);}
+  }
+  async function shareLocation(){
+    toast('Getting your location…');
+    const l=await getLocation();
+    if(!l){toast('Location blocked — allow location access in your browser');return;}
+    shareText('📍 I\'m sharing my location with you via SafeHer. '+locText(l));
+  }
+
+  // ───────── SOS ─────────
+  let sosMsg='';
+  async function triggerSOS(){
+    openModal('sos-modal');playAlarm();
+    if(navigator.vibrate)navigator.vibrate([600,200,600,200,600,200,600]);
+    $('sos-status').textContent='Getting your GPS location…';
+    renderSOS(null);
+    startWatch();
+    const l=await getLocation();
+    renderSOS(l);
+  }
+  function renderSOS(l){
+    sosMsg='🚨 SOS! I need help urgently. '+locText(l)+' — sent via SafeHer';
+    $('sos-status').textContent=l?'Location found. Tap below to alert your contacts — the message is ready.':'Location unavailable (allow location access). You can still call and message.';
+    const a=$('sos-actions');a.innerHTML='';
+    const add=(txt,cls,href,fn)=>{const el=document.createElement(href?'a':'button');el.className=cls;el.textContent=txt;if(href)el.href=href;if(fn)el.onclick=fn;a.appendChild(el);};
+    add('📞 Call 112 now','btn-primary btn-danger','tel:112');
+    if(contacts.length){
+      add('💬 Text ALL contacts (SMS)','btn-primary',smsHref(contacts.map(c=>c.number),sosMsg));
+    }
+    add('📤 Share via WhatsApp / other app','btn-ghost',null,()=>shareText(sosMsg));
+    const box=$('sos-contacts');box.innerHTML='';
+    if(!contacts.length){
+      box.innerHTML='<p style="margin:0;font-size:0.82rem">You have no trusted contacts yet.</p>';
+      const b=document.createElement('button');b.className='mini';b.textContent='+ Add contact';b.onclick=()=>{closeModal();openContactModal('Mom');};box.appendChild(b);return;
+    }
+    contacts.forEach(c=>{
+      const r=document.createElement('div');r.className='sos-contact';
+      r.innerHTML='<span class="nm"></span><a class="mini">Call</a><a class="mini">SMS</a><a class="mini" target="_blank" rel="noopener">WhatsApp</a>';
+      r.querySelector('.nm').textContent=c.name;
+      const [call,sms,wa]=r.querySelectorAll('a');
+      call.href=telHref(c.number);sms.href=smsHref([c.number],sosMsg);
+      wa.href='https://wa.me/'+waNum(c.number)+'?text='+encodeURIComponent(sosMsg);
+      box.appendChild(r);
+    });
+  }
+  function closeModal(){closeOverlay('sos-modal');stopAlarm();if(navigator.vibrate)navigator.vibrate(0);if(!journeyStartTime)stopWatch();}
+
+  // ───────── ALARM ─────────
   let alarmCtx=null,alarmNodes=[];
   function playAlarm(){
     try{
+      stopAlarm();
       alarmCtx=new(window.AudioContext||window.webkitAudioContext)();
-      function beep(t){
-        const o=alarmCtx.createOscillator(),g=alarmCtx.createGain();
-        o.connect(g);g.connect(alarmCtx.destination);
-        o.frequency.value=880;o.type='square';
-        g.gain.setValueAtTime(0.6,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.3);
-        o.start(t);o.stop(t+0.35);alarmNodes.push(o);
-      }
-      for(let i=0;i<20;i++) beep(alarmCtx.currentTime+i*0.5);
+      if(alarmCtx.resume)alarmCtx.resume();
+      const beep=t=>{const o=alarmCtx.createOscillator(),g=alarmCtx.createGain();
+        o.connect(g);g.connect(alarmCtx.destination);o.frequency.value=t%1?880:660;o.type='square';
+        g.gain.setValueAtTime(0.6,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.3);o.start(t);o.stop(t+0.35);alarmNodes.push(o);};
+      for(let i=0;i<120;i++)beep(alarmCtx.currentTime+i*0.5);
     }catch(e){}
   }
   function stopAlarm(){
-    if(alarmCtx){alarmNodes.forEach(n=>{try{n.stop();}catch(e){}});alarmCtx.close();alarmCtx=null;alarmNodes=[];}
+    if(alarmCtx){alarmNodes.forEach(n=>{try{n.stop();}catch(e){}});try{alarmCtx.close();}catch(e){}alarmCtx=null;alarmNodes=[];}
   }
 
-  // ── OFFLINE ──
-  function checkOnline(){document.getElementById('offline-bar').classList.toggle('show',!navigator.onLine);}
+  // ───────── OFFLINE ─────────
+  function checkOnline(){$('offline-bar').classList.toggle('show',!navigator.onLine);}
   window.addEventListener('online',checkOnline);window.addEventListener('offline',checkOnline);checkOnline();
+  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(()=>{});
 
-  // ── SHAKE TO SOS ──
+  // ───────── SHAKE TO SOS ─────────
   let shakeEnabled=false,lastShake=0,shakeCount=0,shakeTimer=null;
   function toggleShake(){
     shakeEnabled=!shakeEnabled;
-    document.getElementById('shake-dot').classList.toggle('on',shakeEnabled);
-    document.getElementById('shake-status').textContent=shakeEnabled?'on':'off';
-    document.getElementById('shake-btn').textContent=shakeEnabled?'Disable':'Enable';
-    if(shakeEnabled&&typeof DeviceMotionEvent!=='undefined'){
-      if(typeof DeviceMotionEvent.requestPermission==='function'){
-        DeviceMotionEvent.requestPermission().then(r=>{if(r==='granted')window.addEventListener('devicemotion',onShake);}).catch(()=>{});
-      } else {
-        window.addEventListener('devicemotion',onShake);
-      }
-    } else {
-      window.removeEventListener('devicemotion',onShake);
-    }
+    $('shake-dot').classList.toggle('on',shakeEnabled);
+    $('shake-status').textContent=shakeEnabled?'on':'off';
+    $('shake-btn').textContent=shakeEnabled?'Disable':'Enable';
+    window.removeEventListener('devicemotion',onShake);
+    if(!shakeEnabled)return;
+    if(typeof DeviceMotionEvent==='undefined'){toast('Shake detection not supported on this device');return;}
+    if(typeof DeviceMotionEvent.requestPermission==='function'){
+      DeviceMotionEvent.requestPermission().then(r=>{if(r==='granted')window.addEventListener('devicemotion',onShake);else toast('Motion permission denied');}).catch(()=>{});
+    }else window.addEventListener('devicemotion',onShake);
   }
   function onShake(e){
     if(!shakeEnabled)return;
-    const a=e.acceleration;if(!a)return;
-    const mag=Math.sqrt((a.x||0)**2+(a.y||0)**2+(a.z||0)**2);
+    let mag=0;
+    if(e.acceleration&&e.acceleration.x!=null){const a=e.acceleration;mag=Math.hypot(a.x||0,a.y||0,a.z||0);}
+    else if(e.accelerationIncludingGravity){const g=e.accelerationIncludingGravity;mag=Math.abs(Math.hypot(g.x||0,g.y||0,g.z||0)-9.8);}
     if(mag>20){
       const now=Date.now();
       if(now-lastShake>400){shakeCount++;lastShake=now;clearTimeout(shakeTimer);shakeTimer=setTimeout(()=>shakeCount=0,2000);}
@@ -486,34 +704,116 @@
     }
   }
 
-  // ── JOURNEY TRACKER ──
-  let journeyInterval=null,journeyStartTime=null,journeyETA=0;
-  function startJourney(){
-    const from=document.getElementById('j-from').value.trim();
-    const to=document.getElementById('j-to').value.trim();
-    const eta=parseInt(document.getElementById('j-eta').value)||30;
-    const contact=document.getElementById('j-contact').value.trim()||'your contact';
-    if(!to){alert('Please enter a destination');return;}
-    journeyETA=eta*60;journeyStartTime=Date.now();
-    document.getElementById('journey-desc').textContent=`${from||'Current location'} → ${to} · ${contact} notified`;
-    document.getElementById('journey-status').classList.add('active');
-    document.getElementById('j-remaining').textContent=`${eta} min remaining`;
+  // ───────── VOICE-ACTIVATED SOS ─────────
+  let voiceOn=false,recog=null,keyword=store.get('safeher_keyword','help me now');
+  function setKeyword(){
+    const k=prompt('Secret keyword / phrase that starts SOS (say it out loud):',keyword);
+    if(k&&k.trim()){keyword=k.trim().toLowerCase();store.set('safeher_keyword',keyword);toast('Keyword saved: "'+keyword+'"');}
+  }
+  function toggleVoice(){
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){toast('Voice recognition is not supported in this browser — use Chrome');return;}
+    voiceOn=!voiceOn;
+    const btn=$('voice-btn');btn.classList.toggle('on',voiceOn);btn.textContent=voiceOn?'Voice SOS on · listening':'Enable voice SOS';
+    if(!voiceOn){if(recog){recog.onend=null;try{recog.stop();}catch(e){}}recog=null;return;}
+    recog=new SR();recog.continuous=true;recog.interimResults=true;recog.lang='en-IN';
+    recog.onresult=ev=>{
+      for(let i=ev.resultIndex;i<ev.results.length;i++){
+        if(ev.results[i][0].transcript.toLowerCase().includes(keyword)){triggerSOS();return;}
+      }
+    };
+    recog.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){voiceOn=false;btn.classList.remove('on');btn.textContent='Enable voice SOS';toast('Microphone permission denied');}};
+    recog.onend=()=>{if(voiceOn){try{recog.start();}catch(e){}}};
+    try{recog.start();toast('Listening for "'+keyword+'"');}catch(e){}
+  }
+
+  // ───────── SAFE ROUTE ─────────
+  function openRoute(){
+    const from=$('r-from').value.trim(),to=$('r-to').value.trim(),mode=$('r-mode').value;
+    if(!to){toast('Enter a destination');return;}
+    const gm=mode==='two-wheeler'?'two-wheeler':mode;
+    let url='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(to)+'&travelmode='+gm;
+    if(from)url+='&origin='+encodeURIComponent(from);
+    window.open(url,'_blank','noopener');closeOverlay('route-modal');
+  }
+
+  // ───────── ANONYMOUS REPORT ─────────
+  async function submitReport(){
+    const text=$('rep-text').value.trim();
+    if(!text){toast('Please describe what happened');return;}
+    let l=null;if($('rep-loc').checked){toast('Getting location…');l=await getLocation();}
+    const report='SafeHer incident report\nType: '+$('rep-type').value+'\nTime: '+new Date().toLocaleString()+'\nDetails: '+text+(l?'\nLocation: '+mapsLink(l):'');
+    const all=store.get('safeher_reports',[]);all.push(report);store.set('safeher_reports',all);
+    closeOverlay('report-modal');$('rep-text').value='';
+    shareText(report);
+  }
+
+  // ───────── JOURNEY TRACKER ─────────
+  let journeyInterval=null,journeyStartTime=null,journeyETA=0,journeyTo='',journeyContact=null,journeyLate=false,wakeLock=null;
+  function renderJourneySelect(){
+    const sel=$('j-contact');if(!sel)return;
+    sel.innerHTML='';
+    if(!contacts.length){sel.innerHTML='<option value="">Add a trusted contact first</option>';return;}
+    contacts.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent='Notify: '+c.name;sel.appendChild(o);});
+  }
+  async function startJourney(){
+    const from=$('j-from').value.trim(),to=$('j-to').value.trim();
+    const eta=parseInt($('j-eta').value)||30;
+    const contact=contacts.find(c=>c.id===$('j-contact').value);
+    if(!to){toast('Please enter a destination');return;}
+    if(!contact){toast('Add a trusted contact first (Trusted Contacts card)');return;}
+    journeyContact=contact;journeyTo=to;journeyETA=eta*60;journeyStartTime=Date.now();journeyLate=false;
+    store.set('safeher_journey',{start:journeyStartTime,eta:journeyETA,to,from,contactId:contact.id});
+    showJourney(from);
+    startWatch();
+    try{if('wakeLock' in navigator)wakeLock=await navigator.wakeLock.request('screen');}catch(e){}
+    if('Notification' in window&&Notification.permission==='default')Notification.requestPermission();
+    await getLocation();updateNotifyLink(from);
+  }
+  function journeyMsg(from){
+    return '🚗 I\'m travelling'+(from?' from '+from:'')+' to '+journeyTo+'. ETA: '+Math.round(journeyETA/60)+' min. '+locText(lastLoc)+' — via SafeHer';
+  }
+  function updateNotifyLink(from){$('j-notify').href=smsHref([journeyContact.number],journeyMsg(from));}
+  function showJourney(from){
+    $('journey-desc').textContent=(from||'Current location')+' → '+journeyTo+' · '+journeyContact.name;
+    $('journey-status').classList.remove('late');
+    $('journey-status').classList.add('active');
+    updateNotifyLink(from);
     clearInterval(journeyInterval);
-    journeyInterval=setInterval(()=>{
-      const elapsed=Math.floor((Date.now()-journeyStartTime)/1000);
-      const pct=Math.min(100,Math.round(elapsed/journeyETA*100));
-      document.getElementById('journey-progress').style.width=pct+'%';
-      document.getElementById('j-elapsed').textContent=Math.floor(elapsed/60)+' min elapsed';
-      const rem=Math.max(0,Math.ceil((journeyETA-elapsed)/60));
-      document.getElementById('j-remaining').textContent=rem+' min remaining';
-      if(elapsed>=journeyETA){clearInterval(journeyInterval);document.getElementById('journey-desc').textContent='⚠️ ETA passed! Sending alert to '+contact+'...';}
-    },1000);
+    journeyInterval=setInterval(tickJourney,1000);tickJourney();
+  }
+  function tickJourney(){
+    const elapsed=Math.floor((Date.now()-journeyStartTime)/1000);
+    $('journey-progress').style.width=Math.min(100,Math.round(elapsed/journeyETA*100))+'%';
+    $('j-elapsed').textContent=Math.floor(elapsed/60)+' min elapsed';
+    $('j-remaining').textContent=Math.max(0,Math.ceil((journeyETA-elapsed)/60))+' min remaining';
+    if(elapsed>=journeyETA&&!journeyLate){
+      journeyLate=true;
+      const alertMsg='⚠️ I have not reached '+journeyTo+' on time. Please check on me. '+locText(lastLoc)+' — via SafeHer';
+      $('journey-status').classList.add('late');
+      $('journey-desc').textContent='⚠️ ETA passed! Tap below to alert '+journeyContact.name+', or tap "arrived" if you are safe.';
+      const n=$('j-notify');n.textContent='🚨 Send missed-ETA alert';n.href=smsHref([journeyContact.number],alertMsg);
+      playAlarm();if(navigator.vibrate)navigator.vibrate([500,200,500,200,500]);
+      try{if('Notification' in window&&Notification.permission==='granted')new Notification('SafeHer: ETA passed',{body:'Tap to alert '+journeyContact.name});}catch(e){}
+    }
   }
   function endJourney(){
-    clearInterval(journeyInterval);
-    document.getElementById('journey-status').classList.remove('active');
-    ['j-from','j-to','j-eta','j-contact'].forEach(id=>document.getElementById(id).value='');
-    alert('Great! Your contact has been notified that you arrived safely. 💚');
+    clearInterval(journeyInterval);stopAlarm();
+    const c=journeyContact,to=journeyTo;
+    journeyStartTime=null;journeyLate=false;store.set('safeher_journey',null);
+    $('journey-status').classList.remove('active','late');
+    $('j-notify').textContent='📩 Notify contact';
+    ['j-from','j-to','j-eta'].forEach(id=>$(id).value='');
+    stopWatch();try{if(wakeLock)wakeLock.release();}catch(e){}wakeLock=null;
+    if(c&&confirm('Tell '+c.name+' you arrived safely?')){
+      window.location.href=smsHref([c.number],'✅ I have reached '+to+' safely. — via SafeHer');
+    }else toast('Glad you\'re safe 💚');
+  }
+  function resumeJourney(){
+    const j=store.get('safeher_journey',null);if(!j)return;
+    const c=contacts.find(x=>x.id===j.contactId);if(!c){store.set('safeher_journey',null);return;}
+    journeyContact=c;journeyTo=j.to;journeyETA=j.eta;journeyStartTime=j.start;
+    showJourney(j.from);startWatch();
   }
 
   // ── AI CHATBOT (via Netlify Function — key stays server-side) ──
@@ -557,6 +857,7 @@
       reply=data.reply;
       chatHistory.push({role:'model', parts:[{text:reply}]});
     }catch(e){
+      chatHistory.pop();
       const lower=text.toLowerCase();
       for(const [key,response] of Object.entries(safetyResponses)){
         if(lower.includes(key)){reply=response;break;}
@@ -579,8 +880,10 @@
     msgs.appendChild(div); msgs.scrollTop=msgs.scrollHeight; return div;
   }
 
+
   // ── SMOOTH SCROLL ──
   document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    if(a.id==='j-notify')return;
     a.addEventListener('click',e=>{e.preventDefault();const el=document.querySelector(a.getAttribute('href'));if(el)el.scrollIntoView({behavior:'smooth'});});
   });
 
@@ -589,6 +892,10 @@
   cards.forEach((c,i)=>{c.style.opacity='0';c.style.transform='translateY(20px)';c.style.transition=`all 0.4s ${i*0.08}s`});
   const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}});},{threshold:0.15});
   cards.forEach(c=>obs.observe(c));
+
+  // ── INIT ──
+  renderContacts();resumeJourney();
+
 </script>
 </body>
 </html>
